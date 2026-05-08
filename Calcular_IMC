@@ -1,0 +1,51 @@
+from tkinter import *
+
+root = Tk()
+root.geometry("500x500+900+100")
+
+def calculo():
+    
+    peso1=int(peso.get())
+    altura1=float(altura.get())
+    imc = peso1/(altura1 ** 2)
+    imc1 = Label(root, text= f"{imc:.2f}")
+    imc1.grid(column=2, row=3, padx= 20, pady=20)
+    if imc <18.5:
+        level1 = Label(root, text="Abaixo do Peso")
+        level1.grid(column=2, row=4, padx= 20, pady=20)
+    elif imc <25:
+        level1 = Label(root, text="Normal")
+        level1.grid(column=2, row=4, padx= 20, pady=20)
+    elif imc <30:
+        level1 = Label(root, text="Sobrepeso")
+        level1.grid(column=2, row=4, padx= 20, pady=20)
+    elif imc <35:
+        level1 = Label(root, text="Obeso I")
+        level1.grid(column=2, row=4, padx= 20, pady=20)
+    elif imc <40:
+        level1 = Label(root, text="Obeso II")
+        level1.grid(column=2, row=4, padx= 20, pady=20)
+    elif imc >40:
+        level1 = Label(root, text="Obeso III")
+        level1.grid(column=2, row=4, padx= 20, pady=20) 
+
+label_peso= Label(root, text="Peso:")
+label_peso.grid(column=1,row=1,padx=20,pady=20)
+peso = Entry(root, text="")
+peso.grid(column=2, row=1, padx= 20, pady=20)
+
+label_altura= Label(root, text="Altura:")
+label_altura.grid(column=1,row=2,padx=20,pady=20)
+altura = Entry(root, text="")
+altura.grid(column=2, row=2, padx= 20, pady=20)
+
+label_imc= Label(root, text="Classificação IMC:")
+label_imc.grid(column=1,row=3,padx=20,pady=20)
+
+label_level= Label(root, text="IMC:")
+label_level.grid(column=1,row=4,padx=20,pady=20)
+
+add_imc = Button(root, text="Calcular IMC", command= calculo)
+add_imc.grid(column=3, row=2, padx=20, pady=20)
+
+root.mainloop()
